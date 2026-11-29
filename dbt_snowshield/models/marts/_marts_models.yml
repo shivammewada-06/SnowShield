@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_users
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+
+  - name: dim_restaurant
+    columns:
+      - name: restaurant_id
+        tests: [unique, not_null]
+
+  - name: dim_food
+    columns:
+      - name: food_id
+        tests: [unique, not_null]
+
+  - name: fct_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: restaurant_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurant')
+                field: restaurant_id
+
+  - name: fct_order_items
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: food_id
+        tests:
+          - relationships:
+              config:
+                severity: warn
+              arguments:
+                to: ref('dim_food')
+                field: food_id
+
+  - name: fct_reviews
+    columns:
+      - name: review_id
+        tests: [unique, not_null]
+      - name: sentiment_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Positive', 'Neutral', 'Negative']
+  
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: mart_daily_city_revenue
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+
+  - name: mart_delivery_sla
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+
+  - name: mart_restaurant_performance
+    columns:
+      - name: restaurant_id
+        tests: [unique, not_null]
+
+  - name: mart_review_insights
+    columns:
+      - name: restaurant_id
+        tests: [unique, not_null]

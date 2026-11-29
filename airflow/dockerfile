@@ -1,0 +1,20 @@
+FROM apache/airflow:2.10.2
+
+USER root
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# 1. Airflow ke liye Snowflake provider install karo
+RUN pip install --no-cache-dir apache-airflow-providers-snowflake
+
+# 2. dbt-snowflake + AI Embedding dependencies ko isolated virtualenv me install karo
+RUN python -m venv /opt/airflow/dbt_venv && \
+    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir --upgrade pip \
+    dbt-snowflake \
+    google-genai \
+    snowflake-connector-python \
+    python-dotenv

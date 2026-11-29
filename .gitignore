@@ -1,0 +1,31 @@
+# Secrets & Credentials
+.env
+*.env
+airflow/.env
+Creds
+Creds/
+**/profiles.yml
+*credentials*.json
+*.pem
+
+# Heavy Raw Data & Logs
+DATA/
+logs/
+airflow/logs/
+
+# Virtual Environments & Python Cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# dbt Artifacts
+dbt_snowshield/target/
+dbt_snowshield/dbt_packages/
+dbt_snowshield/logs/
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

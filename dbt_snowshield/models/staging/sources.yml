@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: SNOWSHIELDRAG
+    schema: RAW
+    tables:
+      - name: restaurant
+      - name: users
+      - name: food
+      - name: menu
+      - name: orders
+      - name: order_items
+      - name: reviews
