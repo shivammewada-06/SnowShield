@@ -402,9 +402,9 @@ Save captures in `docs/screenshots/` to display them here:
 
 **Shivam Mewada** — B.Tech Computer Science & Engineering (2026), LNCTE Bhopal.
 
-- GitHub: `[your-github-profile]`
-- LinkedIn: `[your-linkedin-profile]`
-- Email: `[your-email]`
+
+- LinkedIn: `[https://www.linkedin.com/in/shivam-mewada-01b92b291/]`
+
 
 ---
 
